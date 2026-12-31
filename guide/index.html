@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دليل سُلّم · Sullam guide</title>
+<style>
+@font-face{font-family:Plex;src:url(../skills/sullam/fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+:root{--bg:#060A14;--card:#0e1626;--line:#1d2a42;--ink:#e9f1f8;--dim:#9fb3c4;--acc:#35D6E8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:28px 18px 90px}h1,h2{font-family:Plex,system-ui;line-height:1.3}h1{font-size:clamp(30px,7vw,46px);margin:.4em 0 .1em}h2{font-size:25px;margin:2.1em 0 .5em}
+p{margin:.5em 0}.dim{color:var(--dim)}a{color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top b{font-family:Plex;font-size:20px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.go{background:var(--acc);color:#04222a;border-color:var(--acc);font-weight:700}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:block;margin:14px 0 5px}input,select,textarea{width:100%}textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 16px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.75 inherit;margin:10px 0}pre.code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.p{border-top:1px solid var(--line);padding:16px 0}.p h3{margin:0;font-size:18px}.p p{margin:.3em 0 .7em}
+ol li{margin:.45em 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:start;vertical-align:top}
+[data-l=en]{display:none}html[lang=en] [data-l=en]{display:revert}html[lang=en] [data-l=ar]{display:none}
+</style></head><body><main>
+<div class="top"><b>سُلّم · Sullam</b><button id="lang">English</button></div>
+<h1><span data-l="ar">أول فيديو إلك، خطوة خطوة</span><span data-l="en">Your first film, step by step</span></h1>
+<p class="dim"><span data-l="ar">كل الي تحتاجه فكرة. كلود يكتب ويرسم ويحرّك ويسوي الصوت، وإنت توافق.</span><span data-l="en">All you need is an idea. Claude writes, draws, animates and makes the sound. You approve.</span></p>
+
+<h2><span data-l="ar">١. التنصيب</span><span data-l="en">1. Install</span></h2>
+<p><span data-l="ar">تحتاج اشتراك Claude مدفوع، وNode.js 20 أو أحدث، ومتصفح Chrome أو Edge. اكتب داخل Claude Code:</span><span data-l="en">You need a paid Claude plan, Node.js 20 or newer, and Chrome or Edge. Type inside Claude Code:</span></p>
+<pre class="code">/plugin marketplace add mohomod779-arch/sullam
+/plugin install sullam@sullam</pre>
+<p><span data-l="ar">تستعمل Codex أو Antigravity؟ نزّل المشروع وافتحه بيهن، والتعليمات يقروها من ملف <span dir="ltr">AGENTS.md</span>.</span><span data-l="en">Using Codex or Antigravity? Download the project and open it there. They read their instructions from AGENTS.md.</span></p>
+
+<h2><span data-l="ar">٢. صانع الطلب</span><span data-l="en">2. Request maker</span></h2>
+<p class="dim"><span data-l="ar">جاوب، وانسخ الطلب الجاهز لكلود.</span><span data-l="en">Answer, then copy the finished request to Claude.</span></p>
+<label for="idea"><span data-l="ar">شنو فكرتك؟</span><span data-l="en">What is your idea?</span></label><textarea id="idea"></textarea>
+<div class="row"><div><label for="fmt"><span data-l="ar">النوع</span><span data-l="en">Type</span></label><select id="fmt"></select></div><div><label for="len"><span data-l="ar">الطول</span><span data-l="en">Length</span></label><select id="len"></select></div><div><label for="voice"><span data-l="ar">الكلام</span><span data-l="en">Words</span></label><select id="voice"></select></div><div><label for="way"><span data-l="ar">طريقة الشغل</span><span data-l="en">How to work</span></label><select id="way"></select></div></div>
+<label for="brand"><span data-l="ar">ألوانك أو هويتك (اختياري)</span><span data-l="en">Your colours or brand (optional)</span></label><input id="brand">
+<pre id="out" aria-live="polite"></pre><button class="go" id="copy"></button>
+
+<h2><span data-l="ar">٣. طلبات جاهزة</span><span data-l="en">3. Ready requests</span></h2><div id="list"></div>
+
+<h2><span data-l="ar">٤. شلون تطلب تعديل</span><span data-l="en">4. How to ask for changes</span></h2>
+<table><tr><th><span data-l="ar">بدل ما تگول</span><span data-l="en">Instead of</span></th><th><span data-l="ar">گول</span><span data-l="en">Say</span></th></tr>
+<tr><td><span data-l="ar">مو حلو</span><span data-l="en">I do not like it</span></td><td><span data-l="ar">بالثانية 8 الشخصية صغيرة، قرّب الكاميرا</span><span data-l="en">At second 8 the character is small, move closer</span></td></tr>
+<tr><td><span data-l="ar">سريع</span><span data-l="en">Too fast</span></td><td><span data-l="ar">خلي مشهد الباب ثانية زيادة</span><span data-l="en">Hold the door scene one second longer</span></td></tr>
+<tr><td><span data-l="ar">الصوت ضعيف</span><span data-l="en">Weak sound</span></td><td><span data-l="ar">علّي الرعد بالثانية 11 ونزّل الموسيقى تحته</span><span data-l="en">Louder thunder at second 11, music lower under it</span></td></tr></table>
+
+<h2><span data-l="ar">٥. إذا علگت</span><span data-l="en">5. If you get stuck</span></h2>
+<ol><li><span data-l="ar">اكتب لكلود: «شغّل فحص سُلّم وگلي شنو ناقص».</span><span data-l="en">Tell Claude: "Run the Sullam doctor and tell me what is missing."</span></li><li><span data-l="ar">جهازك بلا كرت شاشة؟ اطلب مسودة صغيرة أول. الفيديو الكامل ممكن ياخذ ساعات.</span><span data-l="en">No graphics card? Ask for a small draft first. The full film can take hours.</span></li><li><span data-l="ar">انقطع الشغل بالنص؟ اكتب «كمّل»، والرندر يرجع من مكانه.</span><span data-l="en">Stopped half way? Say "continue". The render goes on from where it stopped.</span></li><li><span data-l="ar">اسمع الصوت قبل النشر. كلود يقيسه بس ما يسمعه.</span><span data-l="en">Listen before you publish. Claude measures the sound but cannot hear it.</span></li></ol>
+</main><script>
+const L={fmt:[['قصة بكاميرا وحدة بلا قطع','one-take story, no cuts'],['موشن لخدمة أو تطبيق','motion film for a service or app'],['سلّم ترقية: من مكعبات لمشهد سينمائي','upgrade ladder: grey boxes to a cinematic scene'],['إعلان منتج','product ad'],['شرح فكرة','explain an idea']],len:[['20 ثانية','20 seconds'],['30 ثانية','30 seconds'],['45 ثانية','45 seconds'],['90 ثانية','90 seconds']],voice:[['كلمات قصيرة على الشاشة','short words on screen'],['بلا أي كلام','no words at all'],['تعليق بصوتي، راح أسجله','narration in my own voice, I will record it'],['تعليق بصوت مجاني للتجربة','a free test voice']],way:[['اعرض 3 أفكار، وبعد ما أختار كمّل وحدك','offer 3 ideas, then finish alone after I choose'],['وگّف وخذ موافقتي بعد كل مرحلة','stop for my approval after every stage'],['قرر كلشي وحدك','decide everything yourself']]};
+const P=[
+['قصة: الحارس','Story: the keeper','قصة 30 ثانية بلا كلام، كاميرا وحدة بلا قطع: حارس فنار ينطفي فانوسه بالعاصفة وهو يشوف مركب رايح للصخور.','A 30 second wordless story, one camera, no cuts: a lighthouse keeper loses his lantern in a storm while a boat heads for the rocks.'],
+['قصة حقيقية','A true event','فيلم 60 ثانية عن حادثة تاريخية حقيقية تختارها إنت. تأكد من مصدرين، واعرض عليّ النص قبل الرسم.','A 60 second film about a true historical event you choose. Check two sources and show me the script before drawing.'],
+['علم بقصة','Science as a story','ليش جسمنا ينتفض وإحنا نايمين؟ احكيها بـ35 ثانية كأنها رحلة داخل الجسم، وبيّن شنو مؤكد علمياً وشنو نظرية.','Why does the body jump when we fall asleep? Tell it in 35 seconds as a trip inside the body, and separate fact from theory.'],
+['روبوت صغير','A small robot','روبوت صغير بالمطر يدور على ضوا. 25 ثانية، بلا كلام، والنهاية تدفي القلب.','A small robot in the rain looks for light. 25 seconds, no words, a warm ending.'],
+['محل أو مطعم','Shop or restaurant','موشن 20 ثانية لمحل قهوة اسمه [الاسم]، ألوانه [لونين]، والدعوة: اطلب من الرابط.','A 20 second motion film for a coffee shop called [name], colours [two colours], call to action: order from the link.'],
+['تطبيق','An app','إعلان 25 ثانية لتطبيقي. أرسلك صور الشاشات الحقيقية، لا ترسمها من عندك.','A 25 second ad for my app. I will send real screenshots, do not redraw them.'],
+['شعار يتحرك','Logo reveal','افتتاحية 6 ثواني لشعاري، والملف مرفق. حركة وحدة قوية وصوت وحد.','A 6 second logo opening, file attached. One strong move and one sound.'],
+['منتج','A product','إعلان 20 ثانية لـ[المنتج]. ميزته الحقيقية: [الميزة]. لا تضيف ميزات أو أرقام من عندك.','A 20 second ad for [product]. Its real benefit: [benefit]. Do not add features or numbers.'],
+['سلّم ترقية','Upgrade ladder','سلّم ترقية 25 ثانية: غرفة فارغة مكعبات تصير غرفة أحلامك، كل خطوة باسمها.','A 25 second upgrade ladder: a grey box room becomes a dream room, each step named.'],
+['مثل هذا الفيديو','Like this video','هذا فيديو يعجبني (الملف مرفق). حلل إيقاعه وسوّيلي واحد بنفس الإحساس عن [موضوعي] وبهويتي.','I like this video (file attached). Study its pace and make one with the same feeling about [my subject] in my brand.'],
+['بصوتي','My own voice','اكتبلي نص 30 ثانية عن [الموضوع] بلهجتي. أسجله وأرسله، وبعدها رتّب الصورة على صوتي.','Write a 30 second script about [subject]. I will record it, then build the picture on my voice.'],
+['شرح رقم','Explain a number','اشرح الفائدة المركبة بـ30 ثانية كشي ينلمس ويكبر گدامي، بأرقام محسوبة صح.','Explain compound interest in 30 seconds as a physical thing that grows, with correctly calculated numbers.']];
+const $=i=>document.getElementById(i);let en=false;
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent=en?'Copied':'انتسخ';setTimeout(()=>b.textContent=o,1300)};
+const make=()=>{const v=k=>L[k][$(k).selectedIndex][+en],i=$('idea').value.trim()||(en?'[your idea]':'[فكرتك]'),b=$('brand').value.trim();$('out').textContent=en?`Use the Sullam skill. Make a ${v('len')} video. Type: ${v('fmt')}.\nIdea: ${i}\nWords: ${v('voice')}.${b?`\nBrand: ${b}.`:''}\nHow to work: ${v('way')}.\nDo not invent numbers or features.`:`استعمل سكل سُلّم وسوّيلي فيديو ${v('len')}. النوع: ${v('fmt')}.\nالفكرة: ${i}\nالكلام: ${v('voice')}.${b?`\nالهوية: ${b}.`:''}\nطريقة الشغل: ${v('way')}.\nلا تخترع أرقام أو ميزات.`};
+const paint=()=>{document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'العربية':'English';$('copy').textContent=en?'Copy request':'انسخ الطلب';$('idea').placeholder=en?'Example: a small boat finds its way home':'مثلاً: مركب صغير يلگى طريقه للبيت';$('brand').placeholder=en?'Example: dark green and gold':'مثلاً: أخضر غامق وذهبي';for(const k in L){const j=Math.max(0,$(k).selectedIndex);$(k).replaceChildren(...L[k].map(o=>new Option(o[+en])));$(k).selectedIndex=j}$('list').replaceChildren(...P.map(p=>{const d=document.createElement('div');d.className='p';const h=document.createElement('h3'),t=document.createElement('p'),b=document.createElement('button');h.textContent=p[+en];t.textContent=p[2+en];b.textContent=en?'Copy':'انسخ';b.onclick=()=>copy((en?'Use the Sullam skill. ':'استعمل سكل سُلّم. ')+p[2+en],b);d.append(h,t,b);return d}));make()};
+$('lang').onclick=()=>{en=!en;paint()};$('copy').onclick=()=>copy($('out').textContent,$('copy'));for(const k of['idea','brand',...Object.keys(L)])$(k).addEventListener('input',make);paint();
+</script></body></html>

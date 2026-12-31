@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>sullam</title>
+<style>@font-face{font-family:Sullam;src:url(/fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}html,body{margin:0;background:#000;height:100%;display:grid;place-items:center}canvas{max-width:100vw;max-height:100vh}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","sullam/":"/engine/"}}</script>
+<script type="module">
+import {Stage} from '/engine/stage.js';
+const q=new URLSearchParams(location.search);
+try{
+ const cues=(await import('/cues.js')).default,film=(await import('/film.js')).default;
+ const W=+q.get('w')||cues.size[0],H=Math.round(W*cues.size[1]/cues.size[0]/2)*2;
+ if(cues.brand?.font){const f=new FontFace('Brand',`url(/${cues.brand.font.replace(/^\.?\//,'')})`);document.fonts.add(await f.load())}
+ await document.fonts.load('700 40px Sullam','هلا Aa');await document.fonts.ready;
+ const s=new Stage(W,H,cues,q.has('draft'));const st=await film.setup(s);film.draw(s,0,st);
+ const acc=Object.assign(document.createElement('canvas'),{width:W,height:H}),ag=acc.getContext('2d',{alpha:false});
+ const at=(t,blur=1)=>{if(blur<2){film.draw(s,t,st);return s.canvas}for(let i=0;i<blur;i++){film.draw(s,Math.max(0,t+(i/blur-.5)*.5/cues.fps),st);ag.globalAlpha=1/(i+1);ag.drawImage(s.canvas,0,0)}ag.globalAlpha=1;return acc};
+ const d=s.gl.getContext().getExtension('WEBGL_debug_renderer_info');
+ window.sullam={W,H,cues,gpu:d?s.gl.getContext().getParameter(d.UNMASKED_RENDERER_WEBGL):'?',
+  frame:(t,blur,mime='image/jpeg',ql=.94)=>at(t,blur).toDataURL(mime,ql),
+  boxes:t=>{film.draw(s,t,st);return s.boxes},
+  thumb:(t,w=54)=>{film.draw(s,t,st);const c=Object.assign(document.createElement('canvas'),{width:w,height:Math.round(w*H/W)}),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(s.canvas,0,0,c.width,c.height);const p=g.getImageData(0,0,c.width,c.height).data,o=[];for(let i=0;i<p.length;i+=4)o.push(p[i]*.3+p[i+1]*.59+p[i+2]*.11|0);return o}};
+ if(q.has('live')){document.body.append(s.canvas);const a=q.has('sound')&&new Audio('/out/sound.wav');const t0=performance.now();const go=()=>{const t=((performance.now()-t0)/1000)%cues.duration;film.draw(s,q.has('t')?+q.get('t'):t,st);requestAnimationFrame(go)};go()}
+ window.ready=true;
+}catch(e){window.failed=String(e&&e.stack||e);console.error(e)}
+</script>
