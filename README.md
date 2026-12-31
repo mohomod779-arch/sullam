@@ -5,6 +5,11 @@ A free skill for Claude Code. Arabic and English.
 
 [العربية بالأسفل](#بالعربي)
 
+<p align="center">
+<a href="https://raw.githubusercontent.com/mohomod779-arch/sullam/media/sullam_flower_shop.mp4"><img src="https://raw.githubusercontent.com/mohomod779-arch/sullam/media/flower_demo.gif" width="300" alt="A 15 second flower shop ad made with Sullam"></a>
+<br><sub>Made with Sullam: a 15 second flower shop ad. This preview is small and silent. <a href="https://raw.githubusercontent.com/mohomod779-arch/sullam/media/sullam_flower_shop.mp4">Full film with sound (7.7 MB)</a></sub>
+</p>
+
 ## What it makes
 
 | Format | Example request |
@@ -66,6 +71,8 @@ MIT. Third-party parts and the projects we learned from are listed in [CREDITS.m
 
 **تكتب فكرة، يطلعلك فيديو قصير كامل: صورة ثري دي وكلام ومؤثرات وموسيقى، كلها معمولة بالكود.**
 سكل مجاني لـ Claude Code.
+
+الفيديو الي فوگ إعلان محل ورد، 15 ثانية، معمول بسُلّم. [شوفه كامل بالصوت](https://raw.githubusercontent.com/mohomod779-arch/sullam/media/sullam_flower_shop.mp4).
 
 ### شنو يسوي
 
